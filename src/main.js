@@ -25,6 +25,7 @@ button.addEventListener("click", async () => {
 
   profileContainer.innerHTML = `<p>Loading...</p>`;
 
+  //try using the try catch block to implement the fetch logic
   const response = await fetch(`https://api.github.com/users/${username}`);
   console.log(response);
   const data = await response.json();

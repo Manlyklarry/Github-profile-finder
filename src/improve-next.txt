@@ -1,0 +1,21 @@
+🚀 NEXT LEVEL (OPTIONAL — CRAZY GOOD FEATURES)
+
+If you want to go even more pro:
+
+🔍 Search on Enter key press
+
+🎨 Improve UI design (make it look modern)
+
+📦 Show user repositories
+🎯 Show repo details (stars, forks)
+
+⚡ Debounce input (advanced UX)
+
+     🔍 Debounce search (Google-like typing)
+
+❤️ Add favorites / save users
+
+⭐ Save favorite users (localStorage)
+
+
+⚡ Add skeleton loaders (shimmer UI)
