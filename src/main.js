@@ -18,6 +18,11 @@ function displayProfile(user) {
 button.addEventListener("click", async () => {
   const username = input.value;
 
+  if (username === "") {
+    alert("Please enter a username");
+    return;
+  }
+
   const response = await fetch(`https://api.github.com/users/${username}`);
   console.log(response);
   const data = await response.json();
