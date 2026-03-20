@@ -2,15 +2,37 @@ const input = document.getElementById("searchInput");
 const button = document.getElementById("searchBtn");
 const profileContainer = document.getElementById("profile");
 
-function displayProfile(user) {
+function displayProfile(user, repos) {
+  const repoList = repos
+    .slice(0, repos.length)
+    .map((repo) => {
+      return `<li>${repo.name}</li>`;
+    })
+    .join("");
+
   profileContainer.innerHTML = `
       <div class="card">
          <img src="${user.avatar_url}" alt="Profile Imae" />
          <h2>${user.name || user.login}</h2>
          <p>${user.bio || "No bio available"}</p>
-         <p>Followers: ${user.followers}</p>
-         <p>Following: ${user.following}</p>
-         <p>Repos: ${user.public_repos}</p>
+
+        <div class="stats">
+          <div>
+          <strong>${user.followers}</strong>
+          <p>Followers</p>
+          </div>
+           <div>
+           <strong>${user.following}</strong>
+            <p>Following</p>
+           </div>
+           <div>
+           <strong>${user.public_repos}</strong>
+            <p>Repos</p>
+           </div>
+        </div>
+
+        <h3>Repositories</h3>
+        <ul>${repoList}</ul>
       </div>
     `;
 }
@@ -26,17 +48,29 @@ button.addEventListener("click", async () => {
   profileContainer.innerHTML = `<p>Loading...</p>`;
 
   //try using the try catch block to implement the fetch logic
-  const response = await fetch(`https://api.github.com/users/${username}`);
-  console.log(response);
-  const data = await response.json();
-  console.log(data);
+  const userResponse = await fetch(`https://api.github.com/users/${username}`);
+  const userData = await userResponse.json();
+  console.log(userData);
 
-  if (data.message === "Not Found") {
+  if (userData.message === "Not Found") {
     profileContainer.innerHTML = `
      <p>User not found</p>
     `;
     return;
   }
 
-  displayProfile(data);
+  const repoResponse = await fetch(
+    `https://api.github.com/users/${username}/repos`,
+  );
+  const repoData = await repoResponse.json();
+  console.log(repoData);
+
+  displayProfile(userData, repoData);
+});
+
+input.addEventListener("keypress", (event) => {
+  console.log(event);
+  if (event.key === "Enter") {
+    button.click();
+  }
 });
